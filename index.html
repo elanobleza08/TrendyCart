@@ -1,0 +1,204 @@
+<!--
+Mock E-Commerce Website: TrendyCart (Final Version with Working Cart)
+File: index.html
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TrendyCart - Your Style, Your Cart</title>
+  <meta name="description" content="TrendyCart — Your Style, Your Cart." />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{--accent:#0ea5a4;--bg:#0f172a;--muted:#94a3b8}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,Arial,sans-serif;background:#f8fafc;color:#0f172a}
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px;background:#0f172a;color:white;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:20px}
+    nav a{margin-left:18px;color:#e2e8f0;text-decoration:none;font-weight:600}
+    .hero{padding:40px;text-align:center;background:#e0f7f9}
+    .hero h1{font-size:32px;margin-bottom:12px}
+    .hero p{color:#475569}
+    .btn{background:var(--accent);padding:10px 18px;border-radius:8px;color:white;font-weight:700;border:none;cursor:pointer;text-decoration:none;display:inline-block}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:40px}
+    .card{background:white;padding:18px;border:1px solid #e2e8f0;border-radius:12px;text-align:center}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .cart,.checkout,.account{padding:40px}
+    footer{background:#0f172a;color:#94a3b8;padding:20px;text-align:center;margin-top:20px}
+    input,select{padding:10px;border:1px solid #cbd5e1;border-radius:6px;width:100%}
+    form{display:grid;gap:12px;max-width:400px;margin:auto}
+    .search-bar{padding:20px;text-align:center;background:#f1f5f9}
+    .search-bar input{width:60%;padding:10px;border:1px solid #cbd5e1;border-radius:6px}
+    .account-links{margin-top:10px;text-align:center}
+    table{width:100%;border-collapse:collapse;margin-top:20px}
+    th,td{border:1px solid #cbd5e1;padding:10px;text-align:center}
+    th{background:#f1f5f9}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">TrendyCart</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+      <a href="#cart">Cart</a>
+      <a href="#account">Account</a>
+    </nav>
+  </header>
+
+  <section class="search-bar">
+    <input type="text" id="search" placeholder="Search for products..." onkeyup="searchProducts()" />
+  </section>
+
+  <section id="home" class="hero">
+    <h1>Your Style, Your Cart</h1>
+    <p>Shop the latest trends in fashion and lifestyle.</p>
+    <a class="btn" href="#products">Shop Now</a>
+  </section>
+
+  <section id="products">
+    <h2 style="text-align:center;margin:20px 0">Featured Products</h2>
+    <div class="products" id="product-list">
+      <div class="card" data-name="sneakers" data-price="3500">
+        <img src="https://source.unsplash.com/400x300/?sneakers" alt="AirMax Sneakers">
+        <h3>AirMax Sneakers</h3>
+        <p>Lightweight, breathable sneakers for everyday wear.</p>
+        <p><strong>₱3,500</strong></p>
+        <button class="btn" onclick="addToCart('AirMax Sneakers',3500)">Add to Cart</button>
+      </div>
+      <div class="card" data-name="handbag" data-price="6800">
+        <img src="https://source.unsplash.com/400x300/?handbag" alt="Luxe Handbag">
+        <h3>Luxe Handbag</h3>
+        <p>Premium leather handbag, elegant and durable.</p>
+        <p><strong>₱6,800</strong></p>
+        <button class="btn" onclick="addToCart('Luxe Handbag',6800)">Add to Cart</button>
+      </div>
+      <div class="card" data-name="smartwatch" data-price="4200">
+        <img src="https://source.unsplash.com/400x300/?smartwatch" alt="SmartWatch X">
+        <h3>SmartWatch X</h3>
+        <p>Track your fitness and stay connected on the go.</p>
+        <p><strong>₱4,200</strong></p>
+        <button class="btn" onclick="addToCart('SmartWatch X',4200)">Add to Cart</button>
+      </div>
+      <div class="card" data-name="jacket" data-price="2900">
+        <img src="https://source.unsplash.com/400x300/?jacket" alt="Classic Denim Jacket">
+        <h3>Classic Denim Jacket</h3>
+        <p>Timeless design, perfect for all seasons.</p>
+        <p><strong>₱2,900</strong></p>
+        <button class="btn" onclick="addToCart('Classic Denim Jacket',2900)">Add to Cart</button>
+      </div>
+      <div class="card" data-name="earbuds" data-price="1800">
+        <img src="https://source.unsplash.com/400x300/?earbuds" alt="Wireless Earbuds">
+        <h3>Wireless Earbuds</h3>
+        <p>Crystal-clear sound with long-lasting battery.</p>
+        <p><strong>₱1,800</strong></p>
+        <button class="btn" onclick="addToCart('Wireless Earbuds',1800)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cart" class="cart">
+    <h2>Your Cart</h2>
+    <table id="cartTable">
+      <thead>
+        <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th>Remove</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h3 id="cartTotal">Total: ₱0</h3>
+    <button class="btn">Proceed to Checkout</button>
+  </section>
+
+  <section id="checkout" class="checkout">
+    <h2>Checkout</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="text" placeholder="Shipping Address" required />
+      <select>
+        <option>Credit Card</option>
+        <option>PayPal</option>
+        <option>GCash</option>
+      </select>
+      <button class="btn" type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <section id="account" class="account">
+    <h2>User Account</h2>
+    <form>
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <div class="account-links">
+      <a href="#">Register</a> | <a href="#">Forgot Password?</a>
+    </div>
+  </section>
+
+  <section id="about" style="padding:40px;text-align:center">
+    <h2>About Us</h2>
+    <p>TrendyCart brings you stylish and affordable products with a seamless online shopping experience. We offer fast shipping, secure payments, and top-notch customer support.</p>
+  </section>
+
+  <section id="contact" style="padding:40px;text-align:center">
+    <h2>Contact Us</h2>
+    <p>Email: support@trendycart.com | Phone: +63 900 000 0000</p>
+    <p>Follow us: <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a></p>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> TrendyCart — Your Style, Your Cart</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let cart = [];
+
+    function addToCart(name, price) {
+      let item = cart.find(p => p.name === name);
+      if(item){
+        item.qty++;
+      } else {
+        cart.push({name, price, qty:1});
+      }
+      renderCart();
+    }
+
+    function removeFromCart(name){
+      cart = cart.filter(p => p.name !== name);
+      renderCart();
+    }
+
+    function renderCart(){
+      let tbody = document.querySelector('#cartTable tbody');
+      tbody.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        let row = document.createElement('tr');
+        row.innerHTML = `<td>${item.name}</td><td>₱${item.price}</td><td>${item.qty}</td><td>₱${item.price*item.qty}</td><td><button onclick=\\"removeFromCart('${item.name}')\\">X</button></td>`;
+        tbody.appendChild(row);
+        total += item.price*item.qty;
+      });
+      document.getElementById('cartTotal').textContent = 'Total: ₱' + total;
+    }
+
+    function searchProducts(){
+      let input = document.getElementById('search').value.toLowerCase();
+      let products = document.querySelectorAll('#product-list .card');
+      products.forEach(p => {
+        let name = p.getAttribute('data-name');
+        if(name.includes(input)){
+          p.style.display = 'block';
+        } else {
+          p.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
